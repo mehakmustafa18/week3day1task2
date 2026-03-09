@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epic Games Navbar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #121212;
+      font-family: 'Inter', sans-serif;
+    }
+    .wraper{
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* ── Navbar base ── */
+    .navbar {
+      background: #1c1c1c;
+      border-bottom: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      height: 52px;
+    }
+
+    /* Red-to-orange bottom accent line (matches Epic Games) */
+    .navbar::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+     
+    }
+
+    /* ── Epic Games Logo ── */
+    .epic-logo {
+      width: 24px;
+      height: 28px;
+      /* background: #fff; */
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Nav links ── */
+    .nav-link {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #a0a0a0;
+      text-decoration: none;
+      padding: 0 14px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    /* Active link — STORE has the underline in the screenshot */
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+    }
+
+    /* ── Right side icons ── */
+    .icon-btn {
+      color: #a0a0a0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0 10px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover { color: #ffffff; }
+
+    /* ── DOWNLOAD button ── */
+    .btn-download {
+      
+      background-color: #007AFF; color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 0 20px;
+      height: 52px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      transition: background 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+
+    /* .btn-download:hover {  background-color: #007AFF; color: #fff;} */
+
+    /* ── Separator line ── */
+    .separator {
+      width: 1px;
+      height: 24px;
+      background: #333;
+      flex-shrink: 0;
+    }
+
+    /* ── Mobile hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 10px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #a0a0a0;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background: #fff;
+    }
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+      background: #fff;
+    }
+
+    /* ── Mobile dropdown menu ── */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #1c1c1c;
+      border-top: 1px solid #2a2a2a;
+      padding: 8px 0;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: #a0a0a0;
+      text-decoration: none;
+      padding: 12px 20px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .mobile-menu a:hover {
+      color: #fff;
+      background: #252525;
+    }
+
+    .mobile-menu .mobile-divider {
+      height: 1px;
+      background: #2a2a2a;
+      margin: 8px 0;
+    }
+
+    .mobile-menu .mobile-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+    }
+
+    .mobile-menu .mobile-signin {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #a0a0a0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu .mobile-signin:hover { color: #fff; }
+
+    .mobile-menu .mobile-download {
+
+      background-color: #007AFF; color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      padding: 8px 18px;
+      transition: background 0.2s;
+    }
+
+    /* .mobile-menu .mobile-download:hover { background-color: #007AFF; color: #fff; active} */
+
+    /* ── Responsive breakpoints ── */
+    @media (max-width: 768px) {
+      .desktop-nav { display: none !important; }
+      .desktop-right { display: none !important; }
+      .hamburger { display: flex; }
+    }
+
+    @media (min-width: 769px) {
+      .hamburger { display: none; }
+      .mobile-menu { display: none !important; }
+    }
+
+    /* Demo content below navbar */
+    .demo-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(100vh - 54px);
+      color: #333;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-content p { color: #444; font-size: 13px; font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body>
+<div class="wraper">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div style="max-width: 1400px; margin: 0 auto; height: 100%; display: flex; align-items: center; padding: 0 16px;">
+
+      <!-- LEFT: Logo + Nav Links -->
+      <div style="display: flex; align-items: center; height: 100%; flex: 1;">
+
+        <!-- Epic Games Logo -->
+        <a href="#" style="display: flex; align-items: center; margin-right: 8px;">
+          <div class="epic-logo">
+            <img src="assets/image 2.png" alt="epic-Logo">
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="desktop-nav" style="display: flex; align-items: center; height: 100%;">
+          <a href="#" class="nav-link border-b-4 border-blue-500">STORE</a>
+          <a href="#" class="nav-link">FAQ</a>
+          <a href="#" class="nav-link">HELP</a>
+          <a href="#" class="nav-link">UNREAL ENGINE</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Globe + Sign In + Download -->
+      <div class="desktop-right" style="display: flex; align-items: center; height: 100%;">
+
+        <!-- Globe / Language -->
+        <button class="icon-btn" title="Language">
+          <img src="assets/Vector (5).png" alt="">
+        </button>
+
+        <div class="separator"></div>
+
+        <!-- Sign In -->
+        <button class="icon-btn">
+          <!-- Person icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          SIGN IN
+        </button>
+
+        <!-- Download Button -->
+        <button class="btn-download">DOWNLOAD</button>
+      </div>
+
+      <!-- MOBILE: Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">STORE</a>
+    <a href="#">FAQ</a>
+    <a href="#">HELP</a>
+    <a href="#">UNREAL ENGINE</a>
+    <div class="mobile-divider"></div>
+    <div class="mobile-actions">
+      <button class="mobile-signin">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        SIGN IN
+      </button>
+      <button class="mobile-download">DOWNLOAD</button>
+    </div>
+  </div>
+
+    <!-- DEMO CONTENT -->
+ </div>
+    <!-- JAVASCRIPT — Mobile Toggle -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      // Toggle open class on both hamburger and menu
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close menu when a mobile link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
